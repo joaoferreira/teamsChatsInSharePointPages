@@ -11,20 +11,14 @@ interface ChatProps {
 
 const Chat: React.FC<ChatProps> = ({ label, userPhoto }) => {
 
-  const [open, setOpen] = useState<boolean>();
+  const [open, setOpen] = useState<boolean>(false);
 
   useEffect(() => {
-    if (open === undefined){
-      setOpen(false);  
-    }     
-  });
+    // Initial state is set in useState
+  }, []);
 
   function handleClick():void {
-    if(open === false) {
-			setOpen(true);
-		} else {
-			setOpen(false);
-		}
+    setOpen(prev => prev === false ? true : false);
   }
 
   return (

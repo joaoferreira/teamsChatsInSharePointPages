@@ -8,22 +8,19 @@ This SPFx extension was built to embed Microsoft Teams chats within SharePoint p
 
 ## Used SharePoint Framework Version
 
-![version](https://img.shields.io/badge/version-1.16-green.svg)
+![version](https://img.shields.io/badge/version-1.23.2-green.svg)
 
 ## Applies to
 
 - [SharePoint Framework](https://aka.ms/spfx)
-- [Microsoft 365 tenant](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/set-up-your-developer-tenant)
-
-> Get your own free development tenant by subscribing to [Microsoft 365 developer program](http://aka.ms/o365devprogram)
-
 
 ## Version history
 
-| Version | Date             | Comments        |
-| ------- | ---------------- | --------------- |
-| 1.0     | November 19, 2023 | Initial release |
-| 1.1     | May 10, 2024 | Added support to render without granting Microsoft Graph permissions |
+| Version | Date             | Comments                                                                 |
+| ------- | ---------------- | ------------------------------------------------------------------------ |
+| 1.0     | November 19, 2023| Initial release                                                          |
+| 1.1     | May 10, 2024     | Added support to render without granting Microsoft Graph permissions     |
+| 2.0.    | August 25, 2026  | Architectural modernization: heft, spfx 1.23.2, node 24.19, npm v 12.0.2 |
 
 ## Disclaimer
 
@@ -37,12 +34,27 @@ This SPFx extension was built to embed Microsoft Teams chats within SharePoint p
 - Ensure that you are at the solution folder
 - in the command-line run:
   - **npm install**
-  - **gulp serve**
+  - **heft run**
 
+## Forking This Solution
+
+If you're forking this repository for your own use, you **must** generate new GUIDs to avoid conflicts:
+
+1. Run `npm install -g guid-typescript` (or use any GUID generator)
+2. Generate 3 new GUIDs
+3. Replace the GUIDs in these files:
+   - **Solution ID**: `.yo-rc.json` (`libraryId`) and `config/package-solution.json` (`solution.id`)
+   - **Extension ID**: `src/extensions/teamsChatEmbedded/TeamsChatEmbeddedApplicationCustomizer.manifest.json` (`id`), `config/serve.json` (`customActions` key), `sharepoint/assets/elements.xml` (`ClientSideComponentId`), `sharepoint/assets/ClientSideInstance.xml` (`ComponentId`)
+   - **Feature ID**: `config/package-solution.json` (`features.id`)
+
+Or run `guid` from Node:
+
+```bash
+node -e "console.log(require('crypto').randomUUID())"
+```
 
 ## References
 
-- [Getting started with SharePoint Framework](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/set-up-your-developer-tenant)
 - [Building for Microsoft teams](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/build-for-teams-overview)
 - [Use Microsoft Graph in your solution](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/web-parts/get-started/using-microsoft-graph-apis)
 - [Publish SharePoint Framework applications to the Marketplace](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/publish-to-marketplace-overview)
